@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习计划管理系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 页面标题 -->
+        <header class="header">
+            <h1>学习计划管理系统</h1>
+            <p>高效管理你的学习任务，提升学习效率</p>
+        </header>
+
+        <!-- 添加学习计划表单 -->
+        <section class="add-plan">
+            <h2>添加新学习计划</h2>
+            <form id="plan-form">
+                <div class="form-group">
+                    <label for="plan-title">计划标题</label>
+                    <input type="text" id="plan-title" placeholder="请输入学习计划标题" required>
+                </div>
+                <div class="form-group">
+                    <label for="plan-description">计划描述</label>
+                    <textarea id="plan-description" placeholder="请输入学习计划详细描述"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="plan-date">截止日期</label>
+                    <input type="date" id="plan-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="plan-priority">优先级</label>
+                    <select id="plan-priority">
+                        <option value="low">低</option>
+                        <option value="medium">中</option>
+                        <option value="high">高</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">添加计划</button>
+            </form>
+        </section>
+
+        <!-- 学习计划列表 -->
+        <section class="plan-list">
+            <h2>我的学习计划</h2>
+            <div class="filter-buttons">
+                <button class="btn btn-secondary active" data-filter="all">全部</button>
+                <button class="btn btn-secondary" data-filter="active">未完成</button>
+                <button class="btn btn-secondary" data-filter="completed">已完成</button>
+            </div>
+            <div id="plans-container">
+                <!-- 学习计划将通过JavaScript动态添加 -->
+                <div class="empty-state">
+                    <img src="images/empty.svg" alt="暂无计划">
+                    <p>还没有添加学习计划，点击上方按钮添加第一个计划吧！</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 编辑计划模态框 -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>编辑学习计划</h3>
+            <form id="edit-form">
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label for="edit-title">计划标题</label>
+                    <input type="text" id="edit-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-description">计划描述</label>
+                    <textarea id="edit-description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="edit-date">截止日期</label>
+                    <input type="date" id="edit-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-priority">优先级</label>
+                    <select id="edit-priority">
+                        <option value="low">低</option>
+                        <option value="medium">中</option>
+                        <option value="high">高</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-completed">完成状态</label>
+                    <input type="checkbox" id="edit-completed">
+                </div>
+                <button type="submit" class="btn btn-primary">保存修改</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
